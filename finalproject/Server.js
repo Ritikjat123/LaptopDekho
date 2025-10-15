@@ -39,10 +39,11 @@ app.use("/api/v1/address", AddressRoute);
 // step-6 (database + server start)
 const port = process.env.PORT || 4000;
 
-ConnectDb().then(() => {
-  app.listen(port, () => {
+ConnectDb();
+  app.listen(port,
+             () => {
     console.log(`✅ Server is running at port ${port}`);
-  });
-}).catch((err) => {
-  console.error("❌ Failed to connect to DB:", err);
-});
+  }
+        );
+
+
